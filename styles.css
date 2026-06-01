@@ -1,0 +1,856 @@
+:root {
+  color-scheme: light;
+  --bg: #eef3ef;
+  --ink: #17231f;
+  --muted: #60706a;
+  --panel: #fbfdfb;
+  --panel-2: #f2f7f4;
+  --line: #cfdad4;
+  --line-strong: #9fb0a8;
+  --green: #15724f;
+  --green-2: #0f5b43;
+  --teal: #127485;
+  --amber: #b66a13;
+  --red: #b64046;
+  --cream: #fff9ed;
+  --shadow: 0 12px 30px rgba(23, 35, 31, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    linear-gradient(180deg, rgba(21, 114, 79, 0.12), transparent 230px),
+    var(--bg);
+  color: var(--ink);
+  font-family:
+    "Segoe UI",
+    "Noto Sans JP",
+    "Yu Gothic UI",
+    sans-serif;
+  line-height: 1.5;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) auto auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px clamp(14px, 3vw, 32px);
+  background: rgba(250, 253, 250, 0.96);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+.brand-block {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+}
+
+.hospital-mark {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  box-shadow: inset 0 0 0 4px #ffffff;
+  flex: 0 0 auto;
+}
+
+.mark-cross,
+.mark-cross::before {
+  display: block;
+  content: "";
+  background: var(--red);
+  border-radius: 2px;
+}
+
+.mark-cross {
+  width: 25px;
+  height: 8px;
+  position: relative;
+}
+
+.mark-cross::before {
+  width: 8px;
+  height: 25px;
+  position: absolute;
+  left: 8px;
+  top: -8px;
+}
+
+.eyebrow,
+.mission-label,
+.label,
+.hint {
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  color: var(--green-2);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(18px, 2.2vw, 28px);
+  line-height: 1.15;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(92px, 1fr));
+  gap: 8px;
+  min-width: 310px;
+}
+
+.hud-item {
+  border: 1px solid var(--line);
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  box-shadow: 0 4px 14px rgba(23, 35, 31, 0.06);
+}
+
+.hud-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.hud-item strong {
+  display: block;
+  font-size: 16px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.btn {
+  min-height: 38px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  padding: 8px 12px;
+  font-weight: 900;
+}
+
+.btn:hover {
+  border-color: var(--teal);
+}
+
+.btn.primary {
+  background: var(--green-2);
+  border-color: var(--green-2);
+  color: #ffffff;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+.btn.compact {
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.btn.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.turn-button {
+  min-width: 112px;
+  box-shadow: 0 8px 16px rgba(15, 91, 67, 0.22);
+}
+
+.main {
+  padding: 18px clamp(14px, 3vw, 32px) 34px;
+}
+
+.notice,
+.mission-card,
+.panel,
+.scene-panel,
+.metric-card,
+.action-card,
+.department-row,
+.event-item,
+.log-item {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.notice {
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.notice h2 {
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+
+.game-over {
+  border-color: #d9a2a5;
+  background: #fff7f7;
+}
+
+.finish {
+  border-color: #95c9b8;
+  background: #f0fbf5;
+}
+
+.mission-board {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.4fr) minmax(170px, 0.55fr) minmax(240px, 0.9fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.mission-card {
+  padding: 14px;
+}
+
+.primary-mission {
+  background: #fefdf8;
+  border-color: #d7c9a5;
+}
+
+.mission-label {
+  color: var(--muted);
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.mission-card h2 {
+  margin-bottom: 10px;
+  font-size: clamp(17px, 2vw, 24px);
+  line-height: 1.2;
+}
+
+.mission-card strong {
+  display: block;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.mission-sub {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.mission-progress {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 10px;
+  align-items: center;
+  font-weight: 900;
+}
+
+.advisor-card p {
+  margin-bottom: 0;
+  font-weight: 800;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.tab {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  min-height: 42px;
+  padding: 8px 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.tab.active {
+  color: var(--green-2);
+  border-bottom-color: var(--green);
+}
+
+.command-grid,
+.management-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.65fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.play-area,
+.command-panel,
+.management-grid aside {
+  display: grid;
+  gap: 14px;
+}
+
+.scene-panel,
+.panel {
+  padding: 14px;
+}
+
+.scene-header,
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.scene-header h2,
+.panel-title h2 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hospital-scene {
+  display: grid;
+  gap: 12px;
+}
+
+.hospital-art {
+  width: 100%;
+  min-height: 180px;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #f6fbf7;
+}
+
+.hospital-art .warn {
+  stroke: var(--amber);
+}
+
+.hospital-art .danger {
+  stroke: var(--red);
+}
+
+.department-map {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dept-tile {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 8px;
+  min-height: 58px;
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.dept-tile span {
+  font-weight: 900;
+}
+
+.dept-tile strong {
+  color: var(--green-2);
+}
+
+.dept-tile.warn,
+.department-row.warn,
+.server-rack.warn {
+  background: #fff6e8;
+  border-color: #dfba7f;
+}
+
+.dept-tile.danger,
+.department-row.danger,
+.server-rack.danger {
+  background: #fff0f1;
+  border-color: #d79ca0;
+}
+
+.condition-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metric-card {
+  padding: 12px;
+  box-shadow: none;
+}
+
+.metric-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.label {
+  color: var(--muted);
+  display: block;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.metric-number {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.good {
+  color: var(--green-2);
+}
+
+.bad,
+.danger {
+  color: var(--red);
+}
+
+.warn {
+  color: var(--amber);
+}
+
+.bar {
+  height: 8px;
+  background: #e4ece7;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 9px;
+}
+
+.bar-fill {
+  height: 100%;
+  width: var(--value);
+  background: var(--green);
+}
+
+.bar-fill.warn {
+  background: var(--amber);
+}
+
+.bar-fill.danger {
+  background: var(--red);
+}
+
+.command-box {
+  background: #ffffff;
+}
+
+.policy-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.segmented {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.segmented .btn {
+  min-height: 34px;
+  padding: 6px 10px;
+}
+
+.cost-badge {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: var(--cream);
+  color: var(--green-2);
+  font-weight: 900;
+}
+
+.action-deck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.action-card {
+  padding: 10px;
+  text-align: left;
+  display: grid;
+  gap: 5px;
+  min-height: 130px;
+  box-shadow: none;
+  border-color: #c6d2cb;
+  position: relative;
+}
+
+.action-card:hover {
+  border-color: var(--teal);
+}
+
+.action-card.selected {
+  background: #eefaf4;
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 2px rgba(21, 114, 79, 0.12);
+}
+
+.card-tag {
+  justify-self: start;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.action-title {
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.action-desc {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.action-card strong {
+  align-self: end;
+  color: var(--green-2);
+}
+
+.result-panel {
+  background: #fdfbf5;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.report-box {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 9px;
+}
+
+.report-box.wide {
+  grid-column: 1 / -1;
+}
+
+.report-box span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.report-box strong {
+  font-size: 20px;
+}
+
+.event-list,
+.log-list,
+.department-list,
+.risk-stack {
+  display: grid;
+  gap: 9px;
+}
+
+.event-item,
+.log-item {
+  padding: 10px;
+  box-shadow: none;
+}
+
+.event-item.major {
+  background: #fff1f2;
+  border-color: #d79ca0;
+}
+
+.event-title,
+.log-title {
+  font-weight: 900;
+  margin-bottom: 3px;
+}
+
+.event-desc,
+.log-desc,
+.empty {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.empty {
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  background: var(--panel-2);
+  padding: 12px;
+}
+
+.staff-pool {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.staff-pool div {
+  border: 1px solid var(--line);
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.staff-pool span,
+.staff-pool small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.staff-pool strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.department-row {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  box-shadow: none;
+}
+
+.dept-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dept-name {
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.dept-sub {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dept-heading strong {
+  font-size: 22px;
+}
+
+.dept-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.role-stepper {
+  min-width: 0;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: 32px 1fr 32px;
+  gap: 5px;
+  align-items: center;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: #ffffff;
+  font-weight: 900;
+}
+
+.step-value {
+  min-height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  font-weight: 900;
+}
+
+.defense-map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.server-rack {
+  min-height: 112px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(23, 35, 31, 0.07) 0,
+      rgba(23, 35, 31, 0.07) 8px,
+      transparent 8px,
+      transparent 18px
+    ),
+    #f8fcfa;
+  padding: 12px;
+  display: grid;
+  align-content: end;
+}
+
+.server-rack span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.server-rack strong {
+  font-size: 24px;
+}
+
+@media (max-width: 1120px) {
+  .topbar {
+    grid-template-columns: 1fr;
+  }
+
+  .hud {
+    min-width: 0;
+  }
+
+  .top-actions {
+    justify-content: flex-start;
+  }
+
+  .command-grid,
+  .management-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .command-panel {
+    order: -1;
+  }
+
+  .mission-board {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .primary-mission {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .main {
+    padding-inline: 12px;
+  }
+
+  .condition-grid,
+  .staff-pool,
+  .dept-controls,
+  .defense-map {
+    grid-template-columns: 1fr;
+  }
+
+  .department-map {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hospital-art {
+    min-height: 145px;
+  }
+
+  .mission-progress {
+    grid-template-columns: 1fr;
+  }
+
+  .scene-header,
+  .panel-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .hud,
+  .mission-board {
+    grid-template-columns: 1fr;
+  }
+
+  .primary-mission {
+    grid-column: auto;
+  }
+
+  .action-deck {
+    grid-template-columns: 1fr;
+  }
+}
